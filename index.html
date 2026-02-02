@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: rgb(17, 19, 21);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .form-box {
+        background: white;
+        padding: 35px;
+        width: 350px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+        font-weight: bold;
+        font-size: 30px;
+    }
+    label {
+        display: block;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background-color: rgb(30, 60, 114);
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+    }
+    button{
+        background-color: rgb(30, 60, 114);
+        color: white;
+        font-size: 18px;
+        padding: 10px;
+        margin-top: 15px;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: rgb(14, 104, 249);
+    }
+</style>
+</head>
+<body>
+<div class="form-box">
+    <h2>Register</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <div id="nameError" class="error"></div>
+        <label>Email:</label>
+        <input type="text" id="email">
+        <div id="emailError" class="error"></div>
+        <label>Password:</label>
+        <input type="password" id="password">
+        <div id="passwordError" class="error"></div>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let nameError = document.getElementById("nameError");
+    let emailError = document.getElementById("emailError");
+    let passwordError = document.getElementById("passwordError");
+    nameError.innerText = "";
+    emailError.innerText = "";
+    passwordError.innerText = "";
+
+    let isValid = true;
+    if (name === "") {
+        nameError.innerText = "Name is required";
+        isValid = false;
+    }
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        emailError.innerText = "Email is required";
+        isValid = false;
+    } 
+    else if (!emailPattern.test(email)) {
+        emailError.innerText = "Enter a valid email address";
+        isValid = false;
+    }
+    if (password === "") {
+        passwordError.innerText = "Password is required";
+        isValid = false;
+    } 
+    else if (password.length < 6) {
+        passwordError.innerText = "Password must be at least 6 characters";
+        isValid = false;
+    }
+
+    return isValid;
+}
+</script>
+</body>
+</html>
